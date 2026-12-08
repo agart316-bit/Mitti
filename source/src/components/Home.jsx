@@ -6,10 +6,22 @@ import Footer from './Footer.jsx'
 import Letters from './Letters.jsx'
 import { states } from '../data/states.js'
 import { stateShapes, outline } from '../data/india-map.js'
-// Hero photos come straight from the state folders, same as the state pages.
-import coast from '../../../goa/goa-beach-sunset.webp'
-import sarbath from '../../../kerala/kerala-kulukki-sarbath.jpg'
-import terraces from '../../../assam/assam-tea-terraces.jpg'
+// Collage behind the quote: one photo per state, straight from the state folders.
+import c_goa from '../../../goa/goa-beach-sunset.webp'
+import c_karnataka from '../../../karnataka/karnataka-landscape.jpg'
+import c_kerala from '../../../kerala/kerala-houseboat-backwaters.jpg'
+import c_westBengal from '../../../west-bengal/west-bengal-rickshaws-street.jpg'
+import c_bihar from '../../../bihar/bihar-temple-fields.jpg'
+import c_sikkim from '../../../sikkim/sikkim-monastery-mountains.jpg'
+import c_assam from '../../../assam/assam-tea-pickers.jpg'
+import c_up from '../../../uttar-pradesh/uttar-pradesh-taj-mahal-arch.jpg'
+import c_uttarakhand from '../../../uttarakhand/uttarakhand-rhododendron-peak.jpg'
+import c_mp from '../../../madhya-pradesh/madhya-pradesh-orchha-palace.jpg'
+import c_rajasthan from '../../../rajasthan/rajasthan-jal-mahal-sunset.jpg'
+import c_gujarat from '../../../gujarat/gujarat-rann-camel-cart.jpg'
+// Hero: two close crops of the food, cut from the room photos.
+import foodTable from '../../../home/food-table-close.webp'
+import foodCounter from '../../../home/food-counter-close.webp'
 // The bar, from the home folder (compressed copies of the originals).
 import barWide from '../../../home/bar-wide.webp'
 import dining from '../../../home/dining-room.webp'
@@ -36,7 +48,7 @@ const MAP = {
 const pad = (n) => String(n).padStart(2, '0')
 const TITLE = ['kos kos par', 'badle paani,', 'chaar kos par', 'baani.']
 const rows = states.map((s) => ({ ...s, ...MAP[s.slug], d: stateShapes[MAP[s.slug].id] }))
-const FIG = 'home-fig'
+const COLLAGE = [c_goa, c_karnataka, c_kerala, c_westBengal, c_bihar, c_sikkim, c_assam, c_up, c_uttarakhand, c_mp, c_rajasthan, c_gujarat]
 const openReserve = () => window.dispatchEvent(new Event('mitti-reserve'))
 
 export default function Home({ base }) {
@@ -75,7 +87,7 @@ export default function Home({ base }) {
         gsap.utils.toArray('.hm-room figure img').forEach((img, i) =>
           gsap.fromTo(img, { scale: 1.3 - (i % 2) * 0.08 }, { scale: 1, ease: 'none',
             scrollTrigger: { trigger: img.closest('figure'), start: 'top 100%', end: 'bottom 35%', scrub: true } }))
-        gsap.fromTo('.quote-band > img', { scale: 1.4 }, { scale: 1, ease: 'none',
+        gsap.fromTo('.quote-band .collage', { scale: 1.12 }, { scale: 1, ease: 'none',
           scrollTrigger: { trigger: '.quote-band', start: 'top 100%', end: 'bottom 40%', scrub: true } })
       }
       gsap.utils.toArray('.fade').forEach((el) =>
@@ -91,9 +103,9 @@ export default function Home({ base }) {
       <section className="hm-wrap">
         <div className="hm-hero">
           <p className="hm-proverb" lang="hi">कोस कोस पर बदले पानी,<br />चार कोस पर बानी</p>
-          <figure style={{ left: 0, top: 150, width: 300, height: 420, opacity: 0.4 }}><img src={coast} alt="Goan coast at sunset" /><figcaption>goa</figcaption></figure>
-          <figure style={{ right: 30, top: 20, width: 330, height: 330, mixBlendMode: 'multiply', opacity: 0.4 }}><img src={sarbath} alt="A glass of kulukki sarbath" /><figcaption>kerala</figcaption></figure>
-          <figure style={{ left: 380, top: 640, width: 420, height: 280, opacity: 0.4 }}><img src={terraces} alt="Tea terraces in Assam" /><figcaption>assam</figcaption></figure>
+          <figure style={{ left: 0, top: 150, width: 300, height: 420, opacity: 0.4 }}><img src={foodTable} alt="Small plates by candlelight" /></figure>
+          <figure style={{ right: 0, top: 20, width: 300, height: 300, mixBlendMode: 'multiply', opacity: 0.4 }}><img src={foodCounter} alt="Cocktails and brass bowls of snacks on the bar" /></figure>
+          <figure style={{ left: 300, top: 600, width: 500, height: 320, opacity: 0.4 }}><img src={barWide} alt="The bar and dining room under a chandelier" /></figure>
           <h1 className="hm-title" aria-label={TITLE.join(' ')}>
             {TITLE.map((w) => <span className="row" key={w} aria-hidden><Letters text={w} /></span>)}
           </h1>
@@ -154,7 +166,7 @@ export default function Home({ base }) {
       </section>
 
       <section className="quote-band">
-        <img src={barWide} alt="" />
+        <div className="collage" aria-hidden="true">{COLLAGE.map((src) => <img key={src} src={src} alt="" />)}</div>
         <figure className="fade">
           <svg className="cartouche" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden><ellipse cx="50" cy="25" rx="49" ry="24" /></svg>
           <blockquote>one drink and one small plate at a time.</blockquote>

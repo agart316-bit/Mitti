@@ -332,7 +332,10 @@ figcaption{position:absolute;left:10px;bottom:9px;font-size:11px;letter-spacing:
 .hm-room figure .zm{position:absolute;inset:0;overflow:hidden;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .hm-room figure:hover .zm{transform:scale(1.06)}
 .hm-room figure img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
-.home-page .quote-band::before{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(45,3,2,.78),rgba(45,3,2,.5) 55%,rgba(45,3,2,.12))}
+.home-page .quote-band{background:#000}
+.quote-band .collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.quote-band .collage img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;opacity:.5}
+.home-page .quote-band::before{background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,.25) 60%,transparent)}
 .hm-room figcaption{z-index:2;text-shadow:0 1px 8px rgba(45,3,2,.7)}
 @media (prefers-reduced-motion:reduce){.hm-room figure .zm{transition:none}.hm-room figure:hover .zm{transform:none}}
 .hm-cta{padding:60px 120px 140px;text-align:center}
@@ -344,6 +347,7 @@ figcaption{position:absolute;left:10px;bottom:9px;font-size:11px;letter-spacing:
  .hm-hero figure,.hm-title,.hm-txt,.hm-proverb{position:static!important;width:auto!important;height:240px!important}
  .hm-title{height:auto!important;font-size:clamp(56px,15vw,110px);text-align:left;order:-1}.hm-txt{height:auto!important}
  .hm-room .stage{height:auto;display:grid;gap:12px}.hm-room figure{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:260px!important}
+ .quote-band .collage{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
  .hm-cta h2{font-size:clamp(48px,11vw,100px)}.ft-mark{font-size:clamp(80px,20vw,160px)}.ft-cols{grid-template-columns:1fr}
 }
 
@@ -432,7 +436,7 @@ figcaption{position:absolute;left:10px;bottom:9px;font-size:11px;letter-spacing:
 .rv-box .rv-pass{margin:0;gap:12px}
 .rv-stamps{display:flex;flex-wrap:wrap;gap:12px}
 .rv-stamp{display:flex;flex-direction:column;gap:2px}
-.rv-stamp b{font-family:var(--head);font-size:22px;line-height:1.05}
+.rv-stamp b{font-family:var(--body);font-size:13px;line-height:1.5}
 .rv-stamp small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--hairline)}
 .rv-link{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--wisteria);text-decoration:underline;text-underline-offset:3px;cursor:pointer}

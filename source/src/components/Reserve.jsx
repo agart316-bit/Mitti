@@ -150,7 +150,7 @@ export default function Reserve() {
                       {saved.map((d, i) => (
                         <label key={i} className={`rv-chk${pick.includes(i) ? ' on' : ''}`}>
                           <input type="checkbox" checked={pick.includes(i)} onChange={() => toggle(i)} />
-                          <span className="rv-stamp"><b>{[d.glass, ...(d.tadkas || [])].join(' + ').toLowerCase()}</b>{d.state && <small>{d.state}</small>}</span>
+                          <span className="rv-stamp"><b>{[d.glass, ...(d.tadkas || [])].join(' + ')}</b>{d.state && <small>{d.state}</small>}</span>
                         </label>
                       ))}
                     </div>
